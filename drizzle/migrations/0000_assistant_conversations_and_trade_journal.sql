@@ -1,0 +1,12 @@
+CREATE TABLE public.assistant_conversations (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), user_id uuid NOT NULL DEFAULT auth.uid(), asset_id text NOT NULL, timeframe text NOT NULL, messages jsonb NOT NULL DEFAULT '[]'::jsonb, updated_at timestamptz NOT NULL DEFAULT now());
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.assistant_conversations TO authenticated;
+GRANT ALL ON public.assistant_conversations TO service_role;
+ALTER TABLE public.assistant_conversations ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Own conversations" ON public.assistant_conversations FOR ALL TO authenticated USING (user_id = auth.uid()) WITH CHECK (user_id = auth.uid());
+CREATE INDEX assistant_conversations_owner ON public.assistant_conversations (user_id, updated_at DESC);
+CREATE TABLE public.trade_journal (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), user_id uuid NOT NULL DEFAULT auth.uid(), asset_id text NOT NULL, direction text NOT NULL CHECK (direction IN ('buy','sell')), entry numeric NOT NULL CHECK (entry > 0), stop numeric CHECK (stop > 0), target numeric CHECK (target > 0), status text NOT NULL DEFAULT 'open' CHECK (status IN ('open','closed')), notes text NOT NULL DEFAULT '', created_at timestamptz NOT NULL DEFAULT now());
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.trade_journal TO authenticated;
+GRANT ALL ON public.trade_journal TO service_role;
+ALTER TABLE public.trade_journal ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Own journal" ON public.trade_journal FOR ALL TO authenticated USING (user_id = auth.uid()) WITH CHECK (user_id = auth.uid());
+CREATE INDEX trade_journal_owner ON public.trade_journal (user_id, created_at DESC);

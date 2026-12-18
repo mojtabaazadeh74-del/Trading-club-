@@ -1,0 +1,5 @@
+import { createFileRoute } from '@tanstack/react-router';
+import { AccountGate } from '@/components/assistant/AccountGate';
+import { AssistantChat } from '@/components/assistant/AssistantChat';
+export const Route=createFileRoute('/assistant')({head:()=>({meta:[{title:'دستیار هوشمند تحلیل بازار — تریدینگ کلاب'},{name:'description',content:'گفت‌وگوی پژوهشی با دستیار هوش مصنوعی بر اساس کندل‌ها، تحلیل تکنیکال و محدودیت‌های داده بازار.'},{property:'og:title',content:'دستیار هوشمند تریدینگ کلاب'},{property:'og:description',content:'بحث و بررسی شواهد بازار، سناریوها و نقاط ابطال با هوش مصنوعی.'},{property:'og:type',content:'website'},{name:'twitter:card',content:'summary_large_image'}]}),component:Assistant});
+function Assistant(){return <div className="mx-auto max-w-7xl px-4 py-6"><header className="mb-6 border-b border-primary/25 pb-5"><p className="eyebrow text-primary">Trading Club · Research assistant</p><h1 className="mt-2 text-2xl font-extrabold text-gold-gradient">دستیار هوشمند بازار</h1></header><AccountGate>{()=> <AssistantChat/>}</AccountGate></div>;}
